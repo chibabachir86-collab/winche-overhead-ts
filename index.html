@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tosyali Algérie - Checklist winche crane</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="./PHOTO/winche.svg" alt="c"></script>
+</head>
+
+<body>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="overlay">
+        <h1>Checklist  - Winche Crane</h1>
+        <p>Tosyali - Algérie</p>
+    </div>
+</header>
+
+<!-- MAIN -->
+<div class="container" id="report">
+
+    <div class="topbar">
+        <div class="brand">
+           
+            <img src="./PHOTO/logots.svg" alt="logots.png">
+            <div>
+                <h2>Tosyali Algérie</h2>
+                <span>Service Levage & Sécurité</span>
+            </div>
+        </div>
+        <div class="date-box">
+            Inspection Quotidienne
+        </div>
+    </div>
+
+    <div class="section-title">Informations Opérateur</div>
+
+    <div class="info">
+        <div>
+            <label>Nom opérateur</label>
+            <input type="text" id="nom" placeholder="Nom complet">
+        </div>
+
+        <div>
+            <label>Date</label>
+            <input type="date" id="date">
+        </div>
+
+        <div>
+            <label>Crane N°</label>
+            <input type="text" placeholder="SCH3,SCH4">
+        </div>
+
+        <div>
+            <label>Shift</label>
+            
+            <select>
+                    <option>A</option>
+                    <option>B</option>
+                    <option>C</option>
+                    <option>D</option>
+                </select>
+        </div>
+    </div>
+
+    <div class="section-title">Équipements & Contrôle</div>
+
+    <table>
+        <tr>
+            <th>Équipement</th>
+            <th>État</th>
+            
+        </tr>
+
+        <tr>
+            <td>Casque</td>
+            <td>
+                <select>
+                    <option>OK</option>
+                    <option>Not ok</option>
+                    
+                </select>
+            </td>
+            
+        </tr>
+
+        <tr>
+            <td>Gants</td>
+            <td>
+                <select>
+                    <option>OK</option>
+                    <option>Not ok</option>
+                    
+                </select>
+            </td>
+            
+        </tr>
+
+        <tr>
+            <td>Chaussures sécurité</td>
+            <td>
+                <select>
+                    <option>OK</option>
+                    <option>Not ok</option>
+                   
+                </select>
+            </td>
+            
+        </tr>
+
+        <tr>
+            <td>Radio Communication 
+               / راديو
+            </td>
+
+            
+            <td>
+                <select>
+                    <option>OK</option>
+                    <option>Not ok</option>
+                    
+                </select>
+            </td>
+            
+        </tr>
+
+        <tr>
+            <td>Frein Pont</td>
+            <td>
+                <select>
+                    <option>OK</option>
+                    <option>Not ok</option>
+                </select>
+            </td>
+            
+        </tr>
+
+        <tr>
+            <td>Klaxon</td>
+            <td>
+                <select>
+                    <option>OK</option>
+                    <option>Not ok</option>
+                </select>
+            </td>
+           
+        </tr>
+    </table>
+
+    <div class="section-title">Observations</div>
+    <textarea id="note" rows="5" placeholder="Ajouter les remarques..."></textarea>
+
+    <div class="buttons">
+        <button class="pdf-btn" onclick="savePDF()">Télécharger PDF</button>
+        <button class="wa-btn" onclick="shareInfo()">WhatsApp</button>
+    </div>
+
+</div>
+
+<footer class="footer">
+    © Tosyali Algérie - Checklist Digital
+</footer>
+
+<script>
+function savePDF() {
+    const element = document.getElementById("report");
+
+    const options = {
+        margin: 0.5,
+        filename: 'Checklist_Pont_Roulant.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().set(options).from(element).save();
+}
+</script>
+<script>
+function shareInfo(){
+    let nom = document.getElementById("nom").value;
+    let date = document.getElementById("date").value;
+    let note = document.getElementById("note").value;
+
+    let msg =
+`Checklist Winche crane
+Nom: ${nom}
+Date: ${date}
+
+Remarques:
+${note}`;
+
+    let phone = "213540402165";
+
+    window.open(
+        "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg),
+        "_blank"
+    );
+}
+</script>
+
+</body>
+</html>
